@@ -18,6 +18,7 @@ if (!defined('_PS_VERSION_')) {
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\State\ProviderInterface;
 use Quince\Contacts\ApiPlatform\Resources\ContactMessage;
+use Quince\Contacts\Lead\Lead;
 use Quince\Contacts\Settings\MessageLog;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -93,6 +94,7 @@ final class ContactMessageProvider implements ProviderInterface
         $wynik->message = (string) $row['message'];
         $wynik->mailSent = (bool) $row['mail_sent'];
         $wynik->createdAt = str_replace(' ', 'T', (string) $row['date_add']);
+        $wynik->lead = Lead::fromJson(isset($row['lead']) ? (string) $row['lead'] : null);
 
         return $wynik;
     }

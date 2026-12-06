@@ -47,7 +47,7 @@ class Quince_Contacts extends Module
     {
         $this->name = 'quince_contacts';
         $this->tab = 'front_office_features';
-        $this->version = '0.7.1';
+        $this->version = '0.8.0';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.2.0', 'max' => '9.99.99'];
@@ -95,11 +95,14 @@ class Quince_Contacts extends Module
         return parent::install()
             && (new People())->installTables()
             && (new MessageLog())->installTable()
+            && (new \Quince\Contacts\Settings\ThreadLeadLog())->installTable()
             && $this->addContactFields()
             && $this->registerHook('actionQuinceRegisterFeature')
             && $this->registerHook('displayQuinceExpert')
             && $this->registerHook('displayBeforeBodyClosingTag')
-            && $this->registerHook('actionObjectContactDeleteAfter');
+            && $this->registerHook('actionObjectContactDeleteAfter')
+            && $this->registerHook('actionObjectCustomerMessageAddAfter')
+            && $this->registerHook('actionFrontControllerSetMedia');
     }
 
     /**
@@ -123,6 +126,7 @@ class Quince_Contacts extends Module
 
         return (new People())->dropTables()
             && (new MessageLog())->dropTable()
+            && (new \Quince\Contacts\Settings\ThreadLeadLog())->dropTable()
             && parent::uninstall();
     }
 
@@ -329,6 +333,77 @@ class Quince_Contacts extends Module
         }
 
         (new People())->remove((int) $kontakt->id);
+    }
+
+    /**
+     * Identyfikator strumienia GA4 dla skryptu formularzy.
+     *
+     * Skrypt motywu pobiera nim z tagu Google identyfikatory odwiedzającego
+     * (`gtag('get', …)`) i dosyła je ze zgłoszeniem jako dane leada. Bez
+     * Quince Insight identyfikatora nie ma i skrypt nic nie pobiera.
+     */
+    public function hookActionFrontControllerSetMedia(): void
+    {
+        $id = \Quince\Contacts\Lead\Lead::measurementId();
+
+        if ($id !== null) {
+            Media::addJsDef(['quinceLead' => ['measurementId' => $id]]);
+        }
+    }
+
+    /**
+     * Lead z natywnego formularza kontaktowego (moduł `contactform`).
+     *
+     * Rdzeń zapisuje wiadomość z formularza jako wiadomość wątku obsługi
+     * klienta; ten hook odpala się zaraz po zapisie. Zapisujemy lead dla CRM-u
+     * i podajemy szablonowi formularza parametry `generate_lead`, bo ten sam
+     * przebieg strony rysuje potwierdzenie wysłania.
+     *
+     * Pomijamy odpowiedzi sklepu (wiadomość z pracownikiem), wiadomości spoza
+     * wysyłki formularza kontaktowego i wiadomości do zamówień (to klient po
+     * zakupie, nie lead).
+     *
+     * @param array{object?:object} $params
+     */
+    public function hookActionObjectCustomerMessageAddAfter(array $params): void
+    {
+        $wiadomosc = $params['object'] ?? null;
+
+        if (!$wiadomosc instanceof CustomerMessage || (int) $wiadomosc->id_employee > 0) {
+            return;
+        }
+
+        $kontroler = $this->context->controller ?? null;
+
+        if (!$kontroler instanceof FrontController || ($kontroler->php_self ?? '') !== 'contact'
+            || !Tools::isSubmit('submitMessage')) {
+            return;
+        }
+
+        $watek = new CustomerThread((int) $wiadomosc->id_customer_thread);
+
+        if (!Validate::isLoadedObject($watek) || (int) $watek->id_order > 0) {
+            return;
+        }
+
+        $lead = \Quince\Contacts\Lead\Lead::capture(
+            'contact_form',
+            'contact_form',
+            $this->context->link->getPageLink('contact', true)
+        );
+
+        (new \Quince\Contacts\Settings\ThreadLeadLog())->record(
+            (int) $this->context->shop->id,
+            (int) $watek->id,
+            (int) $wiadomosc->id,
+            (int) $watek->id_contact,
+            $lead
+        );
+
+        $this->context->smarty->assign(
+            'quinceLeadEvent',
+            (string) json_encode(\Quince\Contacts\Lead\Lead::event($lead, null, null, []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+        );
     }
 
     /**

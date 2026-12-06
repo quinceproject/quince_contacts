@@ -4,6 +4,25 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-06
+
+### Added
+
+- **Leads for a CRM and GA4.** Every enquiry from the product page or a contact button,
+  and every message from the native contact form, is saved with a `lead` object: a lead
+  id, the page, the visitor's analytics consent (from Quince CMP) and their GA4 client
+  and session ids. A CRM reads it through the Admin API and can later report what
+  happened to the lead to GA4. See [API.md, section 5](API.md#5-the-lead-object).
+- **Admin API: `/quince-contacts/threads`.** Lead data for messages from the native
+  contact form, matched to the core message by `customerMessageId`. Same
+  `quince_contacts_read` scope.
+- **`generate_lead` on the page.** After an enquiry is saved, the reply carries the
+  parameters of a `generate_lead` event (lead id, source, and for a product enquiry the
+  net price of the product and the product) and the Quince theme puts it in the
+  dataLayer. The contact form gets the same after it is sent.
+- The GA4 measurement id is read from Quince Insight when it is installed, so the
+  theme can ask the Google tag for the visitor's ids.
+
 ## [0.7.1] - 2026-11-26
 
 ### Fixed

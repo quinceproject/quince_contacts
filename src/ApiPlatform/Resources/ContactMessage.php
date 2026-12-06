@@ -93,4 +93,13 @@ class ContactMessage
     public bool $mailSent = false;
 
     public string $createdAt = '';
+
+    /**
+     * Lead dla CRM-u i GA4 (od 0.8.0): `uuid`, `source`, `formType`, `pageUrl`,
+     * `submittedAt`, `analyticsConsent`, `ga` (`measurementId`, `clientId`,
+     * `sessionId`; null bez zgody analitycznej). Null przy zapytaniach sprzed 0.8.0.
+     *
+     * @var array<string,mixed>|null
+     */
+    public ?array $lead = null;
 }

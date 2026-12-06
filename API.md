@@ -145,10 +145,73 @@ GET /admin-api/quince-contacts/messages/{id}?shopId=1
 | `customerName`, `customerPhone` | what the customer typed in the form. Empty when the field was left blank or the shop hid it (Quince Contacts screen, card "Form “Write to us”"). `customerPhone` exists since 0.5.0; rows written before that have it empty |
 | `mailSent` | whether `Mail::Send()` reported success when the enquiry was sent. `false` means the mail was not sent, not that the log row is wrong |
 | `createdAt` | **without a time zone offset.** The database column is a plain MySQL `DATETIME` in the shop server's time. If the integration needs a time zone, treat it as the shop server's local time, not UTC |
+| `lead` | lead data for a CRM reporting to GA4, since 0.8.0; `null` for enquiries sent before. See section 5 |
 
 ---
 
-## 4. What the module does not do
+## 4. Contact form leads: `/quince-contacts/threads`
+
+Messages sent through the native contact form (module `contactform`) are stored by
+PrestaShop as customer service threads, which a CRM reads from the core. Since 0.8.0
+this resource adds the lead data to them, one row per message. Same scope
+(`quince_contacts_read`), same `shopId`, `sinceId`, `page` and `limit` as section 3.
+
+```http
+GET /admin-api/quince-contacts/threads?shopId=1&sinceId=0
+GET /admin-api/quince-contacts/threads/{id}?shopId=1
+```
+
+```json
+{
+  "id": 3,
+  "shopId": 1,
+  "customerThreadId": 2,
+  "customerMessageId": 4,
+  "contactId": 2,
+  "createdAt": "2026-12-06T12:13:25",
+  "lead": { "uuid": "f742e449-…", "source": "contact_form", "…": "…" }
+}
+```
+
+- Match a row to the core message by `customerMessageId`. The contact form adds later
+  messages from the same address to the same thread, and each of them is its own lead.
+- No row for: messages about an order, replies from the shop, and messages to a
+  contact without customer service (the core does not store those as threads).
+
+---
+
+## 5. The `lead` object
+
+The same shape in `/quince-contacts/messages`, `/quince-contacts/threads` and
+[Quince Offers](https://github.com/quinceproject/quince_offers) `/quince-offers/offers`.
+
+```json
+"lead": {
+  "uuid": "7f3c2b1e-4a5d-4c3b-9f1e-2d3c4b5a6f70",
+  "source": "product_enquiry",
+  "formType": "product_enquiry",
+  "pageUrl": "https://shop.example/6-mug.html",
+  "submittedAt": "2026-12-06T11:14:54+00:00",
+  "analyticsConsent": true,
+  "ga": { "measurementId": "G-XXXXXXX", "clientId": "123456789.1700000000", "sessionId": "1733440000" }
+}
+```
+
+| Field | Notes |
+|---|---|
+| `uuid` | UUID v4 given by the shop when the form was saved. The same value goes to the page as `lead_id` in the `generate_lead` event, so later events about this lead can be tied to it |
+| `source`, `formType` | `product_enquiry` (product page), `contact_button` (contact button on another page), `contact_form` (native contact form), `offer` (Quince Offers) |
+| `submittedAt` | ISO 8601 in UTC |
+| `analyticsConsent` | the visitor's analytics consent when the form was sent, from [Quince CMP](https://github.com/quinceproject/quince_cmp). `null` without that module: treat it as no consent |
+| `ga` | `null` without analytics consent or when no GA4 identifier was available. `measurementId` comes from [Quince Insight](https://github.com/quinceproject/quince_insight) (`null` without it). `clientId` from the Google tag, or from the `_ga` cookie when the tag did not answer. `sessionId` only from the Google tag, otherwise `null` |
+
+No personal data is sent to GA4 by the shop: the `generate_lead` event on the page
+carries the lead id, its source, and for product enquiries and quotes the value and
+the products.
+
+---
+
+## 6. What the module does not do
 
 - **The specialist's job title and photo are not available through any API.** They
   live only in the module's tables and back office screen.

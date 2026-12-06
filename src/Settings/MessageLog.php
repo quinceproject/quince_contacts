@@ -54,6 +54,8 @@ final class MessageLog
                 `customer_phone` VARCHAR(64) NOT NULL DEFAULT "",
                 `message` TEXT NOT NULL,
                 `mail_sent` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+                `lead_uuid` CHAR(36) NULL DEFAULT NULL,
+                `lead` TEXT NULL,
                 `date_add` DATETIME NOT NULL,
                 PRIMARY KEY (`id_quince_contact_message`),
                 INDEX `idx_do_odpytania` (`id_shop`, `id_quince_contact_message`)
@@ -108,6 +110,32 @@ final class MessageLog
         return $ok;
     }
 
+    /**
+     * Kolumny leada w tabeli założonej przed 0.8.0. Stare zapytania zostają
+     * bez leada (`lead` null w Admin API).
+     */
+    public function addLeadColumns(): bool
+    {
+        $ok = true;
+
+        foreach ([
+            'lead_uuid' => 'CHAR(36) NULL DEFAULT NULL AFTER `mail_sent`',
+            'lead' => 'TEXT NULL AFTER `lead_uuid`',
+        ] as $kolumna => $definicja) {
+            $jest = Db::getInstance()->executeS(
+                'SHOW COLUMNS FROM `' . _DB_PREFIX_ . self::TABLE . '` LIKE "' . $kolumna . '"'
+            );
+
+            if (empty($jest)) {
+                $ok = $ok && (bool) Db::getInstance()->execute(
+                    'ALTER TABLE `' . _DB_PREFIX_ . self::TABLE . '` ADD COLUMN `' . $kolumna . '` ' . $definicja
+                );
+            }
+        }
+
+        return $ok;
+    }
+
     public function dropTable(): bool
     {
         return (bool) Db::getInstance()->execute('DROP TABLE IF EXISTS `' . _DB_PREFIX_ . self::TABLE . '`');
@@ -126,7 +154,8 @@ final class MessageLog
         bool $mailSent,
         string $customerPhone = '',
         string $topic = '',
-        string $pageUrl = ''
+        string $pageUrl = '',
+        ?array $lead = null
     ): bool {
         return Db::getInstance()->insert(self::TABLE, [
             'id_shop' => $idShop,
@@ -143,6 +172,9 @@ final class MessageLog
             'customer_phone' => pSQL($customerPhone),
             'message' => pSQL($message, true),
             'mail_sent' => $mailSent ? 1 : 0,
+            // Lead dla CRM-u i GA4 (`Quince\Contacts\Lead\Lead`), od 0.8.0.
+            'lead_uuid' => $lead !== null ? pSQL((string) $lead['uuid']) : null,
+            'lead' => $lead !== null ? pSQL(\Quince\Contacts\Lead\Lead::toJson($lead), true) : null,
             'date_add' => date('Y-m-d H:i:s'),
         ]);
     }

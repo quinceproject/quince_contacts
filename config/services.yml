@@ -39,3 +39,13 @@ services:
       - '@Quince\Contacts\Settings\MessageLog'
       - '@request_stack'
     tags: ['api_platform.state_provider']
+
+  Quince\Contacts\Settings\ThreadLeadLog:
+    class: Quince\Contacts\Settings\ThreadLeadLog
+
+  Quince\Contacts\ApiPlatform\Provider\ContactThreadLeadProvider:
+    class: Quince\Contacts\ApiPlatform\Provider\ContactThreadLeadProvider
+    arguments:
+      - '@Quince\Contacts\Settings\ThreadLeadLog'
+      - '@request_stack'
+    tags: ['api_platform.state_provider']

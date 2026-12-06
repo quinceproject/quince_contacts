@@ -13,6 +13,7 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+use Quince\Contacts\Lead\Lead;
 use Quince\Contacts\Mail\MailLayout;
 use Quince\Contacts\Settings\FormSettings;
 use Quince\Contacts\Settings\MessageLog;
@@ -102,12 +103,61 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             return ['ok' => false, 'error' => 'expert'];
         }
 
+        // Lead dla CRM-u (Admin API) i parametry `generate_lead` dla dataLayer.
+        // Źródło: zapytanie z karty produktu albo z przycisku poza produktem.
+        $zrodlo = $produkt !== null ? 'product_enquiry' : 'contact_button';
+        $lead = Lead::capture(
+            $zrodlo,
+            $zrodlo,
+            $produkt !== null ? $this->context->link->getProductLink($produkt) : $strona
+        );
+
         $wyslany = $this->mail($osoba, $email, $imie, $telefon, $tresc, $produkt, $temat, $strona);
         $this->zdarzenie($osoba, $email, $imie, $telefon, $tresc, $produkt, $temat, $strona);
-        $this->zapisz($osoba, $email, $imie, $telefon, $tresc, $produkt, $wyslany, $temat, $strona);
+        $this->zapisz($osoba, $email, $imie, $telefon, $tresc, $produkt, $wyslany, $temat, $strona, $lead);
         $this->potwierdzenie($osoba, $email, $imie, $telefon, $tresc, $produkt, $temat, $strona);
 
-        return ['ok' => true, 'mail' => $wyslany, 'expert' => $osoba['name']];
+        return [
+            'ok' => true,
+            'mail' => $wyslany,
+            'expert' => $osoba['name'],
+            'lead_event' => $this->zdarzenieLeada($lead, $produkt),
+        ];
+    }
+
+    /**
+     * Parametry `generate_lead`. Przy zapytaniu z karty produktu wartością
+     * jest cena netto produktu za sztukę, w wariancie wybranym w chwili
+     * wysłania. Bez produktu strona wartości nie podaje: domyślną ustawia
+     * tag w GTM.
+     *
+     * @param array<string,mixed> $lead
+     *
+     * @return array<string,mixed>
+     */
+    private function zdarzenieLeada(array $lead, ?Product $produkt): array
+    {
+        if ($produkt === null) {
+            return Lead::event($lead, null, null, []);
+        }
+
+        $idWariantu = (int) Tools::getValue('id_product_attribute');
+
+        if ($idWariantu > 0 && !in_array($idWariantu, array_map(
+            'intval',
+            array_column(Product::getProductAttributesIds((int) $produkt->id) ?: [], 'id_product_attribute')
+        ), true)) {
+            $idWariantu = 0;
+        }
+
+        $cena = (float) Product::getPriceStatic((int) $produkt->id, false, $idWariantu > 0 ? $idWariantu : null, 2);
+
+        return Lead::event(
+            $lead,
+            $cena,
+            (string) $this->context->currency->iso_code,
+            [['id' => (int) $produkt->id, 'name' => (string) $produkt->name, 'value' => $cena]]
+        );
     }
 
     /**
@@ -434,7 +484,7 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
      *
      * @param array<string,mixed> $osoba
      */
-    private function zapisz(array $osoba, string $email, string $imie, string $telefon, string $tresc, ?Product $produkt, bool $wyslany, string $temat = '', string $strona = ''): void
+    private function zapisz(array $osoba, string $email, string $imie, string $telefon, string $tresc, ?Product $produkt, bool $wyslany, string $temat = '', string $strona = '', ?array $lead = null): void
     {
         $idCustomer = (int) ($this->context->customer->id ?? 0) > 0 && $this->context->customer->isLogged()
             ? (int) $this->context->customer->id
@@ -452,7 +502,8 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             $wyslany,
             $telefon,
             $temat,
-            $strona
+            $strona,
+            $lead
         );
     }
 }
