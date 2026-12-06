@@ -40,6 +40,9 @@ final class Lead
      */
     private const INSIGHT_MEASUREMENT_ID = 'GA4_MEASUREMENT_ID';
 
+    /** `QUINCE_INSIGHT_EV_PRICE_TAX`: ceny w zdarzeniach z podatkiem (1) czy bez (0). */
+    private const INSIGHT_PRICE_TAX = 'EV_PRICE_TAX';
+
     /**
      * Lead dla zgłoszenia złożonego w tym żądaniu.
      *
@@ -158,6 +161,27 @@ final class Lead
      */
     public static function measurementId(?int $idShop = null): ?string
     {
+        $wartosc = trim((string) self::insightSetting(self::INSIGHT_MEASUREMENT_ID, $idShop));
+
+        return preg_match('/^G-[A-Z0-9]{4,20}$/', $wartosc) === 1 ? $wartosc : null;
+    }
+
+    /**
+     * Czy wartość leada liczyć z podatkiem: tak samo jak ceny w zdarzeniach
+     * zakupowych Quince Insight (`QUINCE_INSIGHT_EV_PRICE_TAX`), żeby leady
+     * i zamówienia w GA4 dały się porównać. Bez Insight albo bez zapisanego
+     * ustawienia: z podatkiem, jak domyślnie w Insight.
+     */
+    public static function pricesWithTax(?int $idShop = null): bool
+    {
+        $wartosc = self::insightSetting(self::INSIGHT_PRICE_TAX, $idShop);
+
+        return $wartosc === null || $wartosc === '' ? true : (bool) (int) $wartosc;
+    }
+
+    /** Ustawienie Quince Insight (tylko odczyt). Null bez Insight albo bez wiersza. */
+    private static function insightSetting(string $nazwa, ?int $idShop): ?string
+    {
         $idShop = $idShop ?? (int) Context::getContext()->shop->id;
 
         if (!Module::isInstalled('quince_insight')) {
@@ -167,15 +191,13 @@ final class Lead
         try {
             $wartosc = Db::getInstance()->getValue(
                 'SELECT `value` FROM `' . _DB_PREFIX_ . 'quince_insight_setting`
-                 WHERE `id_shop` = ' . (int) $idShop . ' AND `name` = "' . self::INSIGHT_MEASUREMENT_ID . '"'
+                 WHERE `id_shop` = ' . (int) $idShop . ' AND `name` = "' . pSQL($nazwa) . '"'
             );
         } catch (\Throwable $e) {
             return null;
         }
 
-        $wartosc = trim((string) $wartosc);
-
-        return preg_match('/^G-[A-Z0-9]{4,20}$/', $wartosc) === 1 ? $wartosc : null;
+        return $wartosc === false || $wartosc === null ? null : (string) $wartosc;
     }
 
     /**

@@ -127,9 +127,9 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
 
     /**
      * Parametry `generate_lead`. Przy zapytaniu z karty produktu wartością
-     * jest cena netto produktu za sztukę, w wariancie wybranym w chwili
-     * wysłania. Bez produktu strona wartości nie podaje: domyślną ustawia
-     * tag w GTM.
+     * jest cena produktu za sztukę, w wariancie wybranym w chwili wysłania,
+     * brutto albo netto tak jak zamówienia w GA4 (ustawienie Quince Insight).
+     * Bez produktu strona wartości nie podaje: domyślną ustawia tag w GTM.
      *
      * @param array<string,mixed> $lead
      *
@@ -150,7 +150,12 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             $idWariantu = 0;
         }
 
-        $cena = (float) Product::getPriceStatic((int) $produkt->id, false, $idWariantu > 0 ? $idWariantu : null, 2);
+        $cena = (float) Product::getPriceStatic(
+            (int) $produkt->id,
+            Lead::pricesWithTax((int) $this->context->shop->id),
+            $idWariantu > 0 ? $idWariantu : null,
+            2
+        );
 
         return Lead::event(
             $lead,
