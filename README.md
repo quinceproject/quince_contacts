@@ -39,7 +39,10 @@ one who sees a "contact us" form. The people are the shop's own contacts from
   module is installed, and a row in the enquiry log. None of them depends on the
   others.
 - **Admin API for the enquiry log.** A read-only resource for systems that prefer to
-  poll, with a cursor that never returns the same row twice. See [API.md](API.md).
+  poll, with a cursor that never returns the same row twice. Each enquiry carries the
+  language of the page it was sent from and lead data (GA4 client and session ids,
+  analytics consent) for a CRM reporting lead stages to GA4. Messages from the native
+  contact form get the same lead data on their own resource. See [API.md](API.md).
 - **Form protection.** The form goes through the Quince Engine form protection
   (signed page marker, hidden field, minimum fill time and request limit), and
   through Quince reCAPTCHA when that module is installed.
@@ -160,8 +163,9 @@ Opening it from a button needs the Quince theme 0.1.31 or newer.
 - **`MessageLog`** stores every enquiry for the Admin API.
 - **`message` front controller** receives the form as JSON and sends the enquiry the
   three ways.
-- **`ContactMessage` Admin API resource** with its provider, scope
-  `quince_contacts_read`.
+- **`ContactMessage` and `ContactThreadLead` Admin API resources** with their
+  providers, scope `quince_contacts_read`. `ThreadLeadLog` stores the lead data of
+  native contact form messages.
 - **Symfony controller and Twig** for the settings screen, inside the Quince Engine
   back office shell.
 
