@@ -57,6 +57,9 @@ class ContactMessage
 
     public int $shopId = 0;
 
+    /** Język strony, z której wysłano formularz; 0, gdy nieznany (wiersze sprzed 0.9.0). */
+    public int $langId = 0;
+
     public int $contactId = 0;
 
     /** Imię i adres eksperta w chwili wysyłki, nie dociągane z kontaktu na żywo. */

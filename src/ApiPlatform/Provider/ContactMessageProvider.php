@@ -80,6 +80,7 @@ final class ContactMessageProvider implements ProviderInterface
         $wynik = new ContactMessage();
         $wynik->id = (int) $row['id_quince_contact_message'];
         $wynik->shopId = (int) $row['id_shop'];
+        $wynik->langId = (int) ($row['id_lang'] ?? 0);
         $wynik->contactId = (int) $row['id_contact'];
         $wynik->expertName = (string) $row['expert_name'];
         $wynik->expertEmail = (string) $row['expert_email'];

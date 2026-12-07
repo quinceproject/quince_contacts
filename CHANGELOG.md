@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-07
+
+### Added
+
+- **`langId` in `/quince-contacts/messages`**: the language (`id_lang`) of the page the
+  enquiry form was sent from, so a CRM can answer in the customer's language, as
+  `langId` in Quince Offers. Enquiries sent before this version have `0` (unknown). The
+  update adds the column to the enquiry log.
+
 ## [0.8.1] - 2026-12-06
 
 ### Changed

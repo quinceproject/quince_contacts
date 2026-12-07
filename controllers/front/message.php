@@ -508,7 +508,8 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             $telefon,
             $temat,
             $strona,
-            $lead
+            $lead,
+            (int) $this->context->language->id
         );
     }
 }

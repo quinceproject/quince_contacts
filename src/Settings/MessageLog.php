@@ -41,6 +41,7 @@ final class MessageLog
             'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . self::TABLE . '` (
                 `id_quince_contact_message` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
                 `id_shop` INT(11) UNSIGNED NOT NULL,
+                `id_lang` INT(11) UNSIGNED NOT NULL DEFAULT 0,
                 `id_contact` INT(11) UNSIGNED NOT NULL,
                 `expert_name` VARCHAR(128) NOT NULL DEFAULT "",
                 `expert_email` VARCHAR(255) NOT NULL DEFAULT "",
@@ -136,6 +137,26 @@ final class MessageLog
         return $ok;
     }
 
+    /**
+     * Kolumna języka w tabeli założonej przed 0.9.0. Starsze wiersze mają 0,
+     * czyli „nieznany”, bo języka strony wtedy nie zapisywaliśmy.
+     */
+    public function addLangColumn(): bool
+    {
+        $jest = Db::getInstance()->executeS(
+            'SHOW COLUMNS FROM `' . _DB_PREFIX_ . self::TABLE . '` LIKE "id_lang"'
+        );
+
+        if (!empty($jest)) {
+            return true;
+        }
+
+        return (bool) Db::getInstance()->execute(
+            'ALTER TABLE `' . _DB_PREFIX_ . self::TABLE . '`
+             ADD COLUMN `id_lang` INT(11) UNSIGNED NOT NULL DEFAULT 0 AFTER `id_shop`'
+        );
+    }
+
     public function dropTable(): bool
     {
         return (bool) Db::getInstance()->execute('DROP TABLE IF EXISTS `' . _DB_PREFIX_ . self::TABLE . '`');
@@ -155,10 +176,14 @@ final class MessageLog
         string $customerPhone = '',
         string $topic = '',
         string $pageUrl = '',
-        ?array $lead = null
+        ?array $lead = null,
+        int $idLang = 0
     ): bool {
         return Db::getInstance()->insert(self::TABLE, [
             'id_shop' => $idShop,
+            // Język strony, z której wysłano formularz (od 0.9.0): CRM odpowiada
+            // klientowi w tym języku.
+            'id_lang' => $idLang,
             'id_contact' => (int) $osoba['id_contact'],
             'expert_name' => pSQL((string) $osoba['name']),
             'expert_email' => pSQL((string) $osoba['email']),

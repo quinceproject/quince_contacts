@@ -120,6 +120,7 @@ GET /admin-api/quince-contacts/messages/{id}?shopId=1
 {
   "id": 1,
   "shopId": 1,
+  "langId": 1,
   "contactId": 3,
   "expertName": "Mark Smith",
   "expertEmail": "mark.smith@example.com",
@@ -139,6 +140,7 @@ GET /admin-api/quince-contacts/messages/{id}?shopId=1
 
 | Field | Notes |
 |---|---|
+| `langId` | the language (`id_lang`) of the page the form was sent from, which is the language to answer in, as `langId` in Quince Offers. Since 0.9.0; `0` (unknown) for enquiries sent before |
 | `contactId`, `expertName`, `expertEmail` | the specialist the enquiry went to, **as they were when it was sent**, not read live from the contact. The contact may have changed or been deleted since; the log shows who received it then |
 | `productId`, `productName`, `topic`, `pageUrl` | an enquiry from the product page has the product and an empty `topic` and `pageUrl`. An enquiry from a contact button on any other page (since 0.7.0) has `productId` `0`, an empty `productName`, the button's topic in `topic` and the address of the page it was sent from in `pageUrl` |
 | `customerId` | `0` means a guest. The shop does not guess a guest's identity from the e-mail address; matching to an existing customer is up to the polling system |
