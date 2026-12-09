@@ -217,6 +217,17 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             return;
         }
 
+        // Potwierdzenie idzie na adres wpisany w formularzu, więc limit liczymy też
+        // po odbiorcy, jak przy ofertach: inaczej formularz z wielu adresów IP
+        // zasypałby cudzą skrzynkę mailami z domeny sklepu. Po przekroczeniu
+        // pomijamy tylko potwierdzenie; wiadomość do specjalisty już poszła.
+        $limit = class_exists(\Quince\Engine\Form\FormGuard::class) ? new \Quince\Engine\Form\FormGuard() : null;
+        $kluczOdbiorcy = 'contact_to_' . substr(sha1(self::adresDoLimitu($email)), 0, 32);
+
+        if ($limit !== null && $limit->tooOften($kluczOdbiorcy, 3, 600, 'recipient')) {
+            return;
+        }
+
         $idLang = (int) $this->context->language->id;
         $wyglad = new MailLayout($this->context);
 
@@ -281,7 +292,7 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             ? (string) $osoba['email']
             : null;
 
-        Mail::Send(
+        $wyslany = Mail::Send(
             $this->jezykSzablonu($idLang, 'quince_confirmation'),
             'quince_confirmation',
             $temat !== '' ? $temat : $dane['shop_name'],
@@ -303,6 +314,41 @@ class Quince_ContactsMessageModuleFrontController extends ModuleFrontController
             (string) $osoba['email'],
             (string) $osoba['name']
         );
+
+        if ($wyslany) {
+            $limit?->accept($kluczOdbiorcy, 'recipient');
+        }
+    }
+
+    /**
+     * Adres w postaci do licznika limitu: małe litery, bez dopisku po „+”,
+     * a w Gmailu także bez kropek. Skrzynka `jan+1@` i `j.an@gmail.com` to ta
+     * sama skrzynka co `jan@gmail.com`, więc liczy się do jednego limitu.
+     * Tylko do licznika: mail idzie na adres dokładnie taki, jak wpisany.
+     */
+    private static function adresDoLimitu(string $email): string
+    {
+        $email = strtolower(trim($email));
+        $malpa = strrpos($email, '@');
+
+        if ($malpa === false) {
+            return $email;
+        }
+
+        $nazwa = substr($email, 0, $malpa);
+        $domena = substr($email, $malpa + 1);
+        $plus = strpos($nazwa, '+');
+
+        if ($plus !== false) {
+            $nazwa = substr($nazwa, 0, $plus);
+        }
+
+        if ($domena === 'gmail.com' || $domena === 'googlemail.com') {
+            $nazwa = str_replace('.', '', $nazwa);
+            $domena = 'gmail.com';
+        }
+
+        return $nazwa . '@' . $domena;
     }
 
     /**

@@ -4,6 +4,18 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-09
+
+### Security
+
+- **Confirmation mail limit per recipient**: the confirmation goes to the address typed
+  in the form, so it now counts per recipient too, like quote PDFs in Quince Offers: at
+  most 3 in 10 minutes to one mailbox. Before, only the sender's IP address was counted,
+  so a script using many addresses could flood someone's mailbox with mail from the
+  shop's domain. Over the limit only the confirmation is skipped: the message still
+  reaches the specialist. `name+tag@` and dots in Gmail addresses count as the same
+  mailbox.
+
 ## [0.9.0] - 2026-12-07
 
 ### Added
