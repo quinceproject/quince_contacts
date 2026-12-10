@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="lt-LT" datatype="plaintext" original="ModulesQuincecontactsShop">
+    <body>
+
+      <!-- Komunikaty formularza -->
+      <trans-unit id="quince.contacts.shop.blad.puste">
+        <source>Fill in the email and the message.</source>
+        <target>Įveskite el. pašto adresą ir žinutę.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.email">
+        <source>This is not a valid email address.</source>
+        <target>Tai netinkamas el. pašto adresas.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.wysylka">
+        <source>The message could not be sent. Please try again in a moment.</source>
+        <target>Žinutės išsiųsti nepavyko. Bandykite dar kartą po akimirkos.</target>
+      </trans-unit>
+
+      <!-- Przycisk na karcie produktu i panel boczny -->
+      <trans-unit id="quince.contacts.shop.przycisk">
+        <source>Ask an expert</source>
+        <target>Klauskite eksperto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.tytul">
+        <source>Need a hand?</source>
+        <target>Reikia pagalbos?</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.specjalista">
+        <source>Specialist</source>
+        <target>Specialistas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.albo">
+        <source>or write to us</source>
+        <target>arba parašykite mums</target>
+      </trans-unit>
+
+      <!-- Pola formularza -->
+      <trans-unit id="quince.contacts.shop.pole.imie">
+        <source>Your name</source>
+        <target>Jūsų vardas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.email">
+        <source>Your email address</source>
+        <target>Jūsų el. pašto adresas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.wiadomosc">
+        <source>Your message</source>
+        <target>Jūsų žinutė</target>
+      </trans-unit>
+
+      <!-- Po wysłaniu; po „It went to” stoi nazwa osoby i kropka -->
+      <trans-unit id="quince.contacts.shop.wyslano">
+        <source>The message is on its way</source>
+        <target>Žinutė išsiųsta</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.do">
+        <source>It went to</source>
+        <target>Ji perduota:</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.odpowiedz">
+        <source>The answer comes back to the address you gave.</source>
+        <target>Atsakymas bus išsiųstas Jūsų nurodytu adresu.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslij">
+        <source>Send the message</source>
+        <target>Siųsti žinutę</target>
+      </trans-unit>
+
+
+      <!-- 0.5.0: telefon w formularzu i domyślna treść potwierdzenia -->
+      <trans-unit id="quince.contacts.shop.empty">
+        <source>Fill in the fields marked with an asterisk.</source>
+        <target>Užpildykite žvaigždute pažymėtus laukus.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone_invalid">
+        <source>This is not a valid phone number.</source>
+        <target>Tai netinkamas telefono numeris.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone">
+        <source>Your phone number</source>
+        <target>Jūsų telefono numeris</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_subject">
+        <source>We have your message</source>
+        <target>Jūsų žinutę gavome</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_hello">
+        <source>Hello {name},</source>
+        <target>Sveiki, {name},</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks">
+        <source>thank you for your message about &lt;strong&gt;{product_name}&lt;/strong&gt;. We will reply as soon as we can, usually within one business day.</source>
+        <target>dėkojame už Jūsų žinutę apie &lt;strong&gt;{product_name}&lt;/strong&gt;. Atsakysime kuo greičiau, paprastai per vieną darbo dieną.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_your">
+        <source>Your message:</source>
+        <target>Jūsų žinutė:</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_reply">
+        <source>We will reply to: {email}, {phone}</source>
+        <target>Atsakysime: {email}, {phone}</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks2">
+        <source>thank you for your message. We will reply as soon as we can, usually within one business day.</source>
+        <target>dėkojame už Jūsų žinutę. Atsakysime kuo greičiau, paprastai per vieną darbo dieną.</target>
+      </trans-unit>
+
+      <!-- Bloki maili (MailLayout) -->
+      <trans-unit id="quince.contacts.shop.mail.sku">
+        <source>SKU</source>
+        <target>SKU</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.price">
+        <source>Price</source>
+        <target>Kaina</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.gross">
+        <source>gross</source>
+        <target>su PVM</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.net">
+        <source>net</source>
+        <target>be PVM</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.product">
+        <source>Product</source>
+        <target>Prekė</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.question_about">
+        <source>Your question is about</source>
+        <target>Jūsų klausimas susijęs su</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.customer">
+        <source>Customer</source>
+        <target>Klientas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.name">
+        <source>Name</source>
+        <target>Vardas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.email">
+        <source>Email</source>
+        <target>El. paštas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.phone">
+        <source>Phone</source>
+        <target>Telefonas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.message">
+        <source>Message</source>
+        <target>Žinutė</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_message">
+        <source>Your message</source>
+        <target>Jūsų žinutė</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.expert">
+        <source>You will hear from</source>
+        <target>Jums atsakys</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.reply_to">
+        <source>We will reply to</source>
+        <target>Atsakysime</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back">
+        <source>Back to the product</source>
+        <target>Grįžti prie prekės</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back_page">
+        <source>Back to the page</source>
+        <target>Grįžti į puslapį</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_question">
+        <source>Your question</source>
+        <target>Jūsų klausimas</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.topic">
+        <source>Topic</source>
+        <target>Tema</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.page">
+        <source>Page</source>
+        <target>Puslapis</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.sent_from">
+        <source>Sent from</source>
+        <target>Išsiųsta iš puslapio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.general_subject">
+        <source>A question from the shop</source>
+        <target>Klausimas iš parduotuvės</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

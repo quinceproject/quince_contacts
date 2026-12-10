@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="it-IT" datatype="plaintext" original="ModulesQuincecontactsAdmin">
+    <body>
+
+      <trans-unit id="quince.contacts.nazwa">
+        <source>Quince contacts</source>
+        <target>Quince contatti</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.opis">
+        <source>Shows the people behind the shop: photo, position and phone, next to the products they know.</source>
+        <target>Mostra le persone dietro il negozio: foto, ruolo e telefono, accanto ai prodotti che conoscono.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.odinstalowanie">
+        <source>Uninstall the module? Photos, job titles and category assignments will be removed. Phone numbers stay with the shop contacts.</source>
+        <target>Disinstallare il modulo? Foto, ruoli e assegnazioni alle categorie verranno rimossi. I numeri di telefono restano nei contatti del negozio.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.etykieta">
+        <source>Contacts</source>
+        <target>Contatti</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.wstep">
+        <source>Add the contacts and specialists your customers can reach.</source>
+        <target>Aggiungi i contatti e gli specialisti che i tuoi clienti possono raggiungere.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.wstep.odnosnik">
+        <source>Open the list of contacts</source>
+        <target>Apri l'elenco dei contatti</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.zapisz">
+        <source>Save changes</source>
+        <target>Salva modifiche</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.karta">
+        <source>People in your shop</source>
+        <target>Le persone del tuo negozio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.pusto">
+        <source>Nobody here yet.</source>
+        <target>Ancora nessuno qui.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.doUsuniecia">
+        <source>will disappear when you save</source>
+        <target>scomparirà al salvataggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.kategorie.brak">
+        <source>no categories yet</source>
+        <target>ancora nessuna categoria</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.pole.nazwa">
+        <source>Name</source>
+        <target>Nome</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.pole.stanowisko">
+        <source>Job title</source>
+        <target>Ruolo</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.pole.email">
+        <source>E-mail address</source>
+        <target>Indirizzo e-mail</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.pole.telefon">
+        <source>Phone number</source>
+        <target>Numero di telefono</target>
+      </trans-unit>
+
+      <!-- Nazwa pola dokładanego do kontaktu sklepu. PrestaShop 9.2 wypala nazwy
+           pól dodatkowych do katalogu jako „klucz = klucz" już po wczytaniu tego
+           pliku, więc tego jednego wpisu nie użyje — natywny formularz kontaktu
+           pokazuje angielski napis do czasu przetłumaczenia go w panelu
+           tłumaczeń PrestaShopa. Wpis zostaje, bo po poprawce w PrestaShopie
+           zacznie działać sam. -->
+      <trans-unit id="quince.contacts.pole.telefon.natywne">
+        <source>Phone</source>
+        <target>Telefono</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.zdjecie">
+        <source>Photo</source>
+        <target>Foto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.zdjecie.brak">
+        <source>No photo yet</source>
+        <target>Ancora nessuna foto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.zdjecie.formaty">
+        <source>JPG, PNG, WEBP or AVIF, up to 2 MB.</source>
+        <target>JPG, PNG, WEBP o AVIF, fino a 2 MB.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.zdjecie.wybierz">
+        <source>Choose a photo</source>
+        <target>Scegli una foto</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.kategorie">
+        <source>Shown in categories</source>
+        <target>Mostrato nelle categorie</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.kategorie.wskaz">
+        <source>Pick categories</source>
+        <target>Scegli le categorie</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.kategorie.podkategorie">
+        <source>Subcategories count together with the category.</source>
+        <target>Le sottocategorie contano insieme alla categoria.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.dodaj.etykieta">
+        <source>Add a person to the list</source>
+        <target>Aggiungi una persona all'elenco</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.dodaj.przycisk">
+        <source>Add</source>
+        <target>Aggiungi</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.dodaj.wszyscy">
+        <source>All shop contacts are already on the list. A new person starts as a contact in the shop.</source>
+        <target>Tutti i contatti del negozio sono già nell'elenco. Una nuova persona parte da un contatto del negozio.</target>
+      </trans-unit>
+
+      <trans-unit id="quince.contacts.zapisano">
+        <source>Settings saved.</source>
+        <target>Impostazioni salvate.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.dodano">
+        <source>Person added.</source>
+        <target>Persona aggiunta.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.csrf">
+        <source>Invalid security token, please try again.</source>
+        <target>Token di sicurezza non valido, riprova.</target>
+      </trans-unit>
+
+      <!-- Osoba odpowiadająca za resztę sklepu -->
+      <trans-unit id="quince.contacts.reszta.za_duzo">
+        <source>Only one person can answer for the rest of the shop, and you picked %people%. Nothing was changed here.</source>
+        <target>Solo una persona può rispondere per il resto del negozio e ne hai scelte: %people%. Qui non è stato modificato nulla.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.reszta">
+        <source>Rest of the shop</source>
+        <target>Resto del negozio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.reszta.przelacznik">
+        <source>Answers where no one is assigned</source>
+        <target>Risponde dove non è assegnato nessuno</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.reszta.wskazowka">
+        <source>Only one person can take this. Products from categories without anybody assigned show them; without it those pages have no “Ask an expert” button.</source>
+        <target>Solo una persona può avere questo ruolo. La mostrano i prodotti delle categorie senza nessuno assegnato; senza di essa quelle pagine non hanno il pulsante “Chiedi a un esperto”.</target>
+      </trans-unit>
+
+
+      <!-- 0.5.0: pola formularza „Napisz do nas” i potwierdzenie dla klienta -->
+      <trans-unit id="quince.contacts.form.form_title">
+        <source>Form “Write to us”</source>
+        <target>Modulo “Scrivici”</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.form_desc">
+        <source>The fields the customer sees in the “Need a hand?” drawer, and the ones they must fill in.</source>
+        <target>I campi che il cliente vede nel pannello “Serve aiuto?” e quelli che deve compilare.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.field">
+        <source>Field</source>
+        <target>Campo</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.show">
+        <source>Show</source>
+        <target>Mostra</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.required">
+        <source>Required</source>
+        <target>Obbligatorio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.message">
+        <source>Message</source>
+        <target>Messaggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.email_always">
+        <source>Always: this is the address you reply to.</source>
+        <target>Sempre: è l'indirizzo a cui rispondi.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.message_always">
+        <source>Always: without it there is nothing to talk about.</source>
+        <target>Sempre: senza di esso non c'è nulla di cui parlare.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.hidden_never_required">
+        <source>A hidden field is never required.</source>
+        <target>Un campo nascosto non è mai obbligatorio.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.confirm_title">
+        <source>Confirmation for the customer</source>
+        <target>Conferma per il cliente</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.confirm_desc">
+        <source>The email the customer gets right after sending the form, in the language they browse the shop in.</source>
+        <target>L'e-mail che il cliente riceve subito dopo aver inviato il modulo, nella lingua in cui naviga nel negozio.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.confirm_enable">
+        <source>Send the customer a confirmation</source>
+        <target>Invia una conferma al cliente</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.confirm_copy">
+        <source>Send a copy to the person the customer wrote to</source>
+        <target>Invia una copia alla persona a cui il cliente ha scritto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.confirm_copy_hint">
+        <source>The same text the customer gets, to the address of the product’s person from the list above. They see what the customer received.</source>
+        <target>Lo stesso testo che riceve il cliente, all'indirizzo della persona del prodotto dall'elenco qui sopra. Vede ciò che ha ricevuto il cliente.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.subject">
+        <source>Email subject</source>
+        <target>Oggetto dell'e-mail</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.subject_hint">
+        <source>What the customer sees in the inbox before opening anything. You can use {shop_name} and {product_name}.</source>
+        <target>Ciò che il cliente vede nella casella di posta prima di aprire qualsiasi cosa. Puoi usare {shop_name} e {product_name}.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.body">
+        <source>Email message (HTML)</source>
+        <target>Messaggio dell'e-mail (HTML)</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.form.body_hint">
+        <source>HTML code. The logo, the bar in the shop colour and the footer with the seller details come with the email itself. Ready blocks: {product_card} (the product with SKU and price), {expert_card} (the person who will reply), {message_box} (the customer’s message), {reply_to} (the customer’s email and phone), {product_button} (a button back to the product). Single values: {name}, {email}, {phone} (what the customer entered in the form), {product_name}, {product_reference}, {product_price}, {product_url}, {expert_name}, {expert_job}, {expert_phone}, {expert_email}, {message}, {shop_name}. A field the customer did not fill in stays empty. Customer data goes into the email as plain text. Empty text in a language: the customer gets the text in the shop’s default language.</source>
+        <target>Codice HTML. Il logo, la barra nel colore del negozio e il piè di pagina con i dati del venditore sono già inclusi nell'e-mail. Blocchi pronti: {product_card} (il prodotto con SKU e prezzo), {expert_card} (la persona che risponderà), {message_box} (il messaggio del cliente), {reply_to} (e-mail e telefono del cliente), {product_button} (un pulsante per tornare al prodotto). Valori singoli: {name}, {email}, {phone} (ciò che il cliente ha inserito nel modulo), {product_name}, {product_reference}, {product_price}, {product_url}, {expert_name}, {expert_job}, {expert_phone}, {expert_email}, {message}, {shop_name}. Un campo non compilato dal cliente resta vuoto. I dati del cliente entrano nell'e-mail come testo semplice. Testo vuoto in una lingua: il cliente riceve il testo nella lingua predefinita del negozio.</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

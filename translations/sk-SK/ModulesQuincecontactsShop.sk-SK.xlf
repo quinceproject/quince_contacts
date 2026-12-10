@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="sk-SK" datatype="plaintext" original="ModulesQuincecontactsShop">
+    <body>
+
+      <!-- Komunikaty formularza -->
+      <trans-unit id="quince.contacts.shop.blad.puste">
+        <source>Fill in the email and the message.</source>
+        <target>Vyplňte e-mailovú adresu a správu.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.email">
+        <source>This is not a valid email address.</source>
+        <target>Toto nie je platná e-mailová adresa.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.wysylka">
+        <source>The message could not be sent. Please try again in a moment.</source>
+        <target>Správu sa nepodarilo odoslať. Skúste to znova o chvíľu.</target>
+      </trans-unit>
+
+      <!-- Przycisk na karcie produktu i panel boczny -->
+      <trans-unit id="quince.contacts.shop.przycisk">
+        <source>Ask an expert</source>
+        <target>Opýtajte sa odborníka</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.tytul">
+        <source>Need a hand?</source>
+        <target>Potrebujete pomôcť?</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.specjalista">
+        <source>Specialist</source>
+        <target>Odborník</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.albo">
+        <source>or write to us</source>
+        <target>alebo nám napíšte</target>
+      </trans-unit>
+
+      <!-- Pola formularza -->
+      <trans-unit id="quince.contacts.shop.pole.imie">
+        <source>Your name</source>
+        <target>Vaše meno</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.email">
+        <source>Your email address</source>
+        <target>Vaša e-mailová adresa</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.wiadomosc">
+        <source>Your message</source>
+        <target>Vaša správa</target>
+      </trans-unit>
+
+      <!-- Po wysłaniu; po „It went to” stoi nazwa osoby i kropka -->
+      <trans-unit id="quince.contacts.shop.wyslano">
+        <source>The message is on its way</source>
+        <target>Správa je na ceste</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.do">
+        <source>It went to</source>
+        <target>Bola odoslaná</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.odpowiedz">
+        <source>The answer comes back to the address you gave.</source>
+        <target>Odpoveď príde na adresu, ktorú ste uviedli.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslij">
+        <source>Send the message</source>
+        <target>Odoslať správu</target>
+      </trans-unit>
+
+
+      <!-- 0.5.0: telefon w formularzu i domyślna treść potwierdzenia -->
+      <trans-unit id="quince.contacts.shop.empty">
+        <source>Fill in the fields marked with an asterisk.</source>
+        <target>Vyplňte polia označené hviezdičkou.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone_invalid">
+        <source>This is not a valid phone number.</source>
+        <target>Toto nie je platné telefónne číslo.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone">
+        <source>Your phone number</source>
+        <target>Vaše telefónne číslo</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_subject">
+        <source>We have your message</source>
+        <target>Vašu správu sme dostali</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_hello">
+        <source>Hello {name},</source>
+        <target>Dobrý deň, {name},</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks">
+        <source>thank you for your message about &lt;strong&gt;{product_name}&lt;/strong&gt;. We will reply as soon as we can, usually within one business day.</source>
+        <target>ďakujeme za Vašu správu týkajúcu sa &lt;strong&gt;{product_name}&lt;/strong&gt;. Odpovieme čo najskôr, zvyčajne do jedného pracovného dňa.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_your">
+        <source>Your message:</source>
+        <target>Vaša správa:</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_reply">
+        <source>We will reply to: {email}, {phone}</source>
+        <target>Odpovieme na: {email}, {phone}</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks2">
+        <source>thank you for your message. We will reply as soon as we can, usually within one business day.</source>
+        <target>ďakujeme za Vašu správu. Odpovieme čo najskôr, zvyčajne do jedného pracovného dňa.</target>
+      </trans-unit>
+
+      <!-- Bloki maili (MailLayout) -->
+      <trans-unit id="quince.contacts.shop.mail.sku">
+        <source>SKU</source>
+        <target>SKU</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.price">
+        <source>Price</source>
+        <target>Cena</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.gross">
+        <source>gross</source>
+        <target>s DPH</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.net">
+        <source>net</source>
+        <target>bez DPH</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.product">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.question_about">
+        <source>Your question is about</source>
+        <target>Pýtate sa na produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.customer">
+        <source>Customer</source>
+        <target>Zákazník</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.name">
+        <source>Name</source>
+        <target>Meno</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.email">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.phone">
+        <source>Phone</source>
+        <target>Telefón</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.message">
+        <source>Message</source>
+        <target>Správa</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_message">
+        <source>Your message</source>
+        <target>Vaša správa</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.expert">
+        <source>You will hear from</source>
+        <target>Odpovie Vám</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.reply_to">
+        <source>We will reply to</source>
+        <target>Odpovieme na</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back">
+        <source>Back to the product</source>
+        <target>Späť na produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back_page">
+        <source>Back to the page</source>
+        <target>Späť na stránku</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_question">
+        <source>Your question</source>
+        <target>Vaša otázka</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.topic">
+        <source>Topic</source>
+        <target>Téma</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.page">
+        <source>Page</source>
+        <target>Stránka</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.sent_from">
+        <source>Sent from</source>
+        <target>Odoslané zo stránky</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.general_subject">
+        <source>A question from the shop</source>
+        <target>Otázka zo stránky obchodu</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

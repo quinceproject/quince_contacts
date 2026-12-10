@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="it-IT" datatype="plaintext" original="ModulesQuincecontactsShop">
+    <body>
+
+      <!-- Komunikaty formularza -->
+      <trans-unit id="quince.contacts.shop.blad.puste">
+        <source>Fill in the email and the message.</source>
+        <target>Inserisci l'e-mail e il messaggio.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.email">
+        <source>This is not a valid email address.</source>
+        <target>Questo non è un indirizzo e-mail valido.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.blad.wysylka">
+        <source>The message could not be sent. Please try again in a moment.</source>
+        <target>Non è stato possibile inviare il messaggio. Riprova tra un momento.</target>
+      </trans-unit>
+
+      <!-- Przycisk na karcie produktu i panel boczny -->
+      <trans-unit id="quince.contacts.shop.przycisk">
+        <source>Ask an expert</source>
+        <target>Chiedi a un esperto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.tytul">
+        <source>Need a hand?</source>
+        <target>Serve aiuto?</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.specjalista">
+        <source>Specialist</source>
+        <target>Specialista</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.albo">
+        <source>or write to us</source>
+        <target>oppure scrivici</target>
+      </trans-unit>
+
+      <!-- Pola formularza -->
+      <trans-unit id="quince.contacts.shop.pole.imie">
+        <source>Your name</source>
+        <target>Il tuo nome</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.email">
+        <source>Your email address</source>
+        <target>Il tuo indirizzo e-mail</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.pole.wiadomosc">
+        <source>Your message</source>
+        <target>Il tuo messaggio</target>
+      </trans-unit>
+
+      <!-- Po wysłaniu; po „It went to” stoi nazwa osoby i kropka -->
+      <trans-unit id="quince.contacts.shop.wyslano">
+        <source>The message is on its way</source>
+        <target>Il messaggio è in viaggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.do">
+        <source>It went to</source>
+        <target>È stato inviato a</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslano.odpowiedz">
+        <source>The answer comes back to the address you gave.</source>
+        <target>La risposta arriverà all'indirizzo che hai indicato.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.wyslij">
+        <source>Send the message</source>
+        <target>Invia il messaggio</target>
+      </trans-unit>
+
+
+      <!-- 0.5.0: telefon w formularzu i domyślna treść potwierdzenia -->
+      <trans-unit id="quince.contacts.shop.empty">
+        <source>Fill in the fields marked with an asterisk.</source>
+        <target>Compila i campi contrassegnati con un asterisco.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone_invalid">
+        <source>This is not a valid phone number.</source>
+        <target>Questo non è un numero di telefono valido.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.phone">
+        <source>Your phone number</source>
+        <target>Il tuo numero di telefono</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_subject">
+        <source>We have your message</source>
+        <target>Abbiamo ricevuto il tuo messaggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_hello">
+        <source>Hello {name},</source>
+        <target>Ciao {name},</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks">
+        <source>thank you for your message about &lt;strong&gt;{product_name}&lt;/strong&gt;. We will reply as soon as we can, usually within one business day.</source>
+        <target>grazie per il tuo messaggio su &lt;strong&gt;{product_name}&lt;/strong&gt;. Ti risponderemo il prima possibile, di solito entro un giorno lavorativo.</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_your">
+        <source>Your message:</source>
+        <target>Il tuo messaggio:</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_reply">
+        <source>We will reply to: {email}, {phone}</source>
+        <target>Ti risponderemo a: {email}, {phone}</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.confirm_thanks2">
+        <source>thank you for your message. We will reply as soon as we can, usually within one business day.</source>
+        <target>grazie per il tuo messaggio. Ti risponderemo il prima possibile, di solito entro un giorno lavorativo.</target>
+      </trans-unit>
+
+      <!-- Bloki maili (MailLayout) -->
+      <trans-unit id="quince.contacts.shop.mail.sku">
+        <source>SKU</source>
+        <target>SKU</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.price">
+        <source>Price</source>
+        <target>Prezzo</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.gross">
+        <source>gross</source>
+        <target>lordo</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.net">
+        <source>net</source>
+        <target>netto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.product">
+        <source>Product</source>
+        <target>Prodotto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.question_about">
+        <source>Your question is about</source>
+        <target>La tua domanda riguarda</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.customer">
+        <source>Customer</source>
+        <target>Cliente</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.name">
+        <source>Name</source>
+        <target>Nome</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.email">
+        <source>Email</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.phone">
+        <source>Phone</source>
+        <target>Telefono</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.message">
+        <source>Message</source>
+        <target>Messaggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_message">
+        <source>Your message</source>
+        <target>Il tuo messaggio</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.expert">
+        <source>You will hear from</source>
+        <target>Ti risponderà</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.reply_to">
+        <source>We will reply to</source>
+        <target>Ti risponderemo a</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back">
+        <source>Back to the product</source>
+        <target>Torna al prodotto</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.back_page">
+        <source>Back to the page</source>
+        <target>Torna alla pagina</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.your_question">
+        <source>Your question</source>
+        <target>La tua domanda</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.topic">
+        <source>Topic</source>
+        <target>Argomento</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.page">
+        <source>Page</source>
+        <target>Pagina</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.sent_from">
+        <source>Sent from</source>
+        <target>Inviato da</target>
+      </trans-unit>
+      <trans-unit id="quince.contacts.shop.mail.general_subject">
+        <source>A question from the shop</source>
+        <target>Una domanda dal negozio</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>
