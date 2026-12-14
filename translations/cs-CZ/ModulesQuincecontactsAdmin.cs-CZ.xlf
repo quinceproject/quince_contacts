@@ -15,6 +15,11 @@
         <source>Uninstall the module? Photos, job titles and category assignments will be removed. Phone numbers stay with the shop contacts.</source>
         <target>Odinstalovat modul? Fotografie, pracovní pozice a přiřazení ke kategoriím budou odstraněny. Telefonní čísla zůstanou u kontaktů obchodu.</target>
       </trans-unit>
+      <!-- Potwierdzenie odinstalowania na liście modułów (quince_contacts.php, confirmUninstall). -->
+      <trans-unit id="quince.contacts.odinstalowanie_dziennik">
+        <source>Uninstall the module? Photos, job titles, category assignments and the log of enquiries sent to a specialist will be removed. Phone numbers stay with the shop contacts.</source>
+        <target>Odinstalovat modul? Fotografie, pracovní pozice, přiřazení ke kategoriím a záznam dotazů odeslaných odborníkovi budou odstraněny. Telefonní čísla zůstanou u kontaktů obchodu.</target>
+      </trans-unit>
       <trans-unit id="quince.contacts.etykieta">
         <source>Contacts</source>
         <target>Kontakty</target>

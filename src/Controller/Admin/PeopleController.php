@@ -79,7 +79,7 @@ class PeopleController extends QuinceController
             'categories' => $this->people->categoryChoices($idLang),
             'contactsRoute' => $this->contactsRoute(),
             'defaultExpert' => $this->people->defaultExpert(),
-            'layoutTitle' => 'Contacts',
+            'layoutTitle' => $this->trans('Contacts', 'Modules.Quincecontacts.Admin'),
             'layoutTitleDomain' => 'Modules.Quincecontacts.Admin',
             'quinceRoute' => 'quince_contacts',
         ]);
